@@ -1,3 +1,6 @@
 __pycache__/
 .DS_Store
 *.tmp
+
+/site/snapshot.json
+/wechat/project.private.config.json

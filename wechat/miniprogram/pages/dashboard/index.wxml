@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="mast"><text class="brand">定投图鉴</text><view class="title">指数估值观察表</view><view class="caption">{{source}} · 最新指数数据 {{asof}}</view></view>
+  <view class="distribution"><view wx:for="{{counts}}" wx:key="label" wx:if="{{index != 4}}" class="stat b{{index}}"><text class="num">{{item.count}}</text>{{item.label}}</view></view>
+  <view class="tabs">
+    <button class="{{tab === 'low' ? 'active' : ''}}" data-tab="low" bindtap="selectTab">仅看低估</button>
+    <button class="{{tab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="selectTab">全部指数</button>
+    <button class="{{tab === 'macro' ? 'active' : ''}}" data-tab="macro" bindtap="selectTab">美债与黄金</button>
+  </view>
+  <block wx:if="{{tab !== 'macro'}}">
+    <input class="search" value="{{query}}" placeholder="搜索指数、板块或基金代码" bindinput="search"/>
+    <view class="caption note">{{shown}} 个指数 · 点按一行查看基金代码和数据日期</view>
+    <view wx:for="{{sections}}" wx:key="name" wx:for-item="group" class="panel">
+      <view class="heading">{{group.name}} <text class="muted">{{group.items.length}} 个</text></view>
+      <view class="row th"><text>指数 / 代码</text><text>主指标</text><text>历史分位</text></view>
+      <block wx:for="{{group.items}}" wx:key="code" wx:for-item="r">
+        <view class="row" data-code="{{r.code}}" bindtap="toggle">
+          <view>{{r.name}}<text class="sub">{{r.code}}</text></view>
+          <view>{{r.reading}}<text class="sub">{{r.metric}} · 倍</text></view>
+          <view class="rank b{{r.band}}">{{r.percentile}}<text class="sub">{{r.label}}</text></view>
+        </view>
+        <view wx:if="{{expanded === r.code}}" class="detail"><text>PE {{r.peText}}　PB {{r.pbText}}　股息率 {{r.dyText}}</text><text selectable="true">场内 ETF {{r.etf || '—'}}　关联基金 {{r.fund || '—'}}</text><text>数据日期 {{r.date}}</text></view>
+      </block>
+    </view>
+    <view wx:if="{{!shown}}" class="note">没有匹配的指数，可更换关键词或查看全部指数。</view>
+    <view class="caption note">低估 &lt;20% · 合理偏低 20% 至不足 50% · 合理偏高 50% 至不足 80% · 高估 ≥80%。指数分位来自雪球基金。</view>
+  </block>
+  <view wx:else class="panel"><view class="heading">近十年历史位置</view>
+    <view wx:for="{{macro}}" wx:key="code" class="asset"><view>{{item.name}}<text class="sub">{{item.date}} · {{item.monthly ? '世界银行月均价' : '美国财政部日度收益率'}}</text></view><view>{{item.reading}}<text class="sub">历史分位 {{item.percentile}}</text></view></view>
+    <view class="caption note">收益率分位越高，表示当期美债收益率相对历史越高。黄金按美元月均价比较。</view>
+  </view>
+</view>

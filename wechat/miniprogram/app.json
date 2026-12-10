@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/dashboard/index"],
+  "window": {
+    "navigationBarTitleText": "定投图鉴",
+    "navigationBarBackgroundColor": "#253f3d",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f2f4f2",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": true
+  },
+  "sitemapLocation": "sitemap.json"
+}

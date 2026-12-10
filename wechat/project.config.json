@@ -1,0 +1,8 @@
+{
+  "appid": "touristappid",
+  "projectname": "dca-valuation-atlas",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "setting": {"es6": true, "minified": true, "urlCheck": true}
+}
