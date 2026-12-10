@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#243d3a"><title>定投图鉴 · 指数估值观察表</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="snapshot.js"></script><script defer src="app.js"></script>
+</head>
+<body><main>
+<header class="mast"><div class="seal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div><span class="brand">定投图鉴 <b>市场观察</b></span><h1>指数估值观察表</h1>
+<p>历史分位 <em>/</em> 板块比较 <em>/</em> 跨资产参考</p></div>
+<div class="datebox"><span>最新指数数据</span><strong id="asof">—</strong><a href="#notes">查看数据口径 ↗</a></div></header>
+<section class="cards" aria-label="观察指标">
+<article><b>PE</b><h2>市盈率</h2><p>用盈利衡量指数估值</p></article>
+<article><b>PB</b><h2>市净率</h2><p>比较价格与账面净资产</p></article>
+<article><b>DY</b><h2>股息率</h2><p>观察年度分红与价格的比例</p></article>
+<article><b>US / AU</b><h2>美债与黄金</h2><p><a href="#macro">查看利率与金价的历史位置 ↓</a></p></article>
+</section>
+<section class="distribution"><div class="dist-title"><h2>指数估值分布</h2><span id="total"></span></div>
+<div class="dist-chart"><div class="segments" id="segments"></div><div id="legend" class="legend"></div></div>
+<div class="reference"><span>沪深 300 · 估值分位</span><strong id="benchmark">—</strong></div></section>
+<div class="tools"><h2>指数清单</h2><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索指数、板块或基金代码" aria-label="搜索指数、板块或基金代码"></label>
+<select id="filter" aria-label="估值区间"><option value="">全部估值区间</option><option value="0">仅看低估</option><option value="1">合理偏低</option><option value="2">合理偏高</option><option value="3">高估</option><option value="4">暂无分位</option></select></div>
+<p id="match" class="count" aria-live="polite"></p><div id="tables"></div>
+<section id="macro" class="panel"><div class="heading"><h2>美债与黄金</h2><span>近十年历史位置</span></div><div class="scroll"><table class="macrotable"><thead><tr><th>品种</th><th>观察指标</th><th>最新值</th><th>历史分位</th><th>数据日期</th><th>来源</th></tr></thead><tbody id="macrobody"></tbody></table></div>
+<p class="footnote">美债分位越高，表示当期收益率相对历史越高。黄金采用美元月均价。两者单列，指数估值分布仅统计股票指数。</p></section>
+<section id="notes" class="notes"><div><h2>四档估值区间</h2><div class="scale"><span>低估 <b>&lt;20%</b></span><span>合理偏低 <b>20–&lt;50%</b></span><span>合理偏高 <b>50–&lt;80%</b></span><span>高估 <b>≥80%</b></span></div></div>
+<div><h2>数据与口径</h2><p>指数按主指标分位从低到高排列。PE、PB 分位取自雪球基金，窗口为近十年，历史不足时采用已有样本。股息率仅列当前值。横线表示缺少可用数据。</p>
+<p>美债取美国财政部日度收益率，黄金取世界银行月均价。每行保留原始数据日期，历史分位仅用于比较。</p>
+<nav><a href="https://danjuanfunds.com/article/337.html">雪球基金 ↗</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates">美国财政部 ↗</a><a href="https://github.com/datasets/gold-prices">黄金数据 ↗</a></nav></div></section>
+<footer><b>定投图鉴</b><span>指数估值观察表</span><a href="#top">返回顶部 ↑</a></footer>
+<noscript>请启用 JavaScript 查看估值表。</noscript></main></body></html>
