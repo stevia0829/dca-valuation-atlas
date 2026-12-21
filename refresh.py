@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
+from history import supplement
 
 ROOT = Path(__file__).resolve().parent
 EQUITY = "https://danjuanfunds.com/djapi/index_eva/dj"
@@ -75,6 +76,15 @@ def valuation(raw, metric):
     return value, round(rank, 6) if rank is not None else None
 
 
+def profitability(raw, pe, pb):
+    roe = numeric(raw.get("roe"))
+    if roe is not None and roe != 0:
+        return round(100 * roe, 5), "雪球基金"
+    if pe and pb:
+        return round(100 * pb / pe, 5), "PB / PE 估算"
+    return None, None
+
+
 def equity_rows():
     rows = []
     seen = set()
@@ -91,12 +101,14 @@ def equity_rows():
             seen.add(code)
             pe, pe_rank = valuation(raw, "pe")
             pb, pb_rank = valuation(raw, "pb")
+            roe, roe_source = profitability(raw, pe, pb)
             metric = "PB" if raw["pb_flag"] else "PE"
             match = re.fullmatch(r"https://danjuanfunds\.com/funding/(\d{6})(?:\?.*)?", raw.get("url") or "")
             dy = numeric(raw.get("yeild"))
             rows.append(dict(code=code, name=raw["name"], group=group_for(code, str(raw["ttype"])),
                              metric=metric, rank=pb_rank if metric == "PB" else pe_rank,
                              pe=pe, pb=pb, peRank=pe_rank, pbRank=pb_rank,
+                             roe=roe, roeSource=roe_source,
                              dy=dy * 100 if dy is not None and dy >= 0 else None,
                              date=datetime.fromtimestamp(raw["ts"] / 1000, ZONE).date().isoformat(),
                              etf=ETFS.get(code), fund=match[1] if match else None))
@@ -163,8 +175,10 @@ def build():
 def main():
     snapshot = build()
     target = ROOT / "site" / "snapshot.js"
+    supplement(snapshot["equities"], target)
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent, suffix=".tmp", delete=False) as out:
         out.write("window.ATLAS = " + json.dumps(snapshot, ensure_ascii=False, allow_nan=False, indent=2) + ";\n")
+    Path(out.name).chmod(0o644)
     Path(out.name).replace(target)
     print(f"已刷新 {len(snapshot['equities'])} 个指数和 {len(snapshot['macro'])} 项跨资产观察指标")
 

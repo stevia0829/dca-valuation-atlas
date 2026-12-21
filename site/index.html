@@ -3,31 +3,56 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#243d3a"><title>定投图鉴 · 指数估值观察表</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="snapshot.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="snapshot.js?v=3"></script><script defer src="app.js?v=3"></script>
 </head>
 <body><main>
 <header class="mast"><div class="seal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div><span class="brand">定投图鉴 <b>市场观察</b></span><h1>指数估值观察表</h1>
-<p>历史分位 <em>/</em> 板块比较 <em>/</em> 跨资产参考</p></div>
+<p>多资产定投 <em>/</em> 估值分位 <em>/</em> 盈利与压力测试</p></div>
 <div class="datebox"><span>最新指数数据</span><strong id="asof">—</strong><a href="#notes">查看数据口径 ↗</a></div></header>
-<section class="cards" aria-label="观察指标">
-<article><b>PE</b><h2>市盈率</h2><p>用盈利衡量指数估值</p></article>
-<article><b>PB</b><h2>市净率</h2><p>比较价格与账面净资产</p></article>
-<article><b>DY</b><h2>股息率</h2><p>观察年度分红与价格的比例</p></article>
-<article><b>US / AU</b><h2>美债与黄金</h2><p><a href="#macro">查看利率与金价的历史位置 ↓</a></p></article>
+<nav class="quick" aria-label="页面导航"><a href="#core">定投参考</a><a href="#list" id="toValuation">指数估值</a><a href="#list" id="toEarnings">盈利与压力</a><a href="#macro">美债与黄金</a></nav>
+<section id="core" class="panel">
+<div class="plan-head"><div><h2>核心定投候选</h2><p class="count">示例配置 · 点指数看历史盈利与压力测试</p></div>
+<div class="plan-tools"><label><span id="moneyLabel">计划总额</span><input id="budget" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" value="10000" aria-labelledby="moneyLabel">元</label>
+<select id="mode" aria-label="资金分批方式"><option value="step">股票按 4% 分批</option><option value="regular">每月定额</option></select></div></div>
+<div class="allocation" id="allocation"></div>
+<div class="scroll"><table class="plan" aria-label="定投候选与示例预算"><thead><tr>
+<th>方向 / 标的</th><th>观察指标</th><th>历史分位</th><th>当前 ROE</th><th>3 年盈利年化估算</th><th>示例占比</th><th id="amountHead">总预算</th><th id="stepHead">股票每份</th><th>关注点</th>
+</tr></thead><tbody id="planRows"></tbody></table></div>
+<div class="plan-footer"><p id="planDescription" aria-live="polite"></p>
+<p>全球股票备选 <a href="https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf" target="_blank" rel="noopener noreferrer">MSCI ACWI ↗</a> 覆盖发达与新兴市场，和美股宽基有重叠。黄金、美债与股票也可能同跌，美元资产还受汇率影响。比例仅用于演示，未计费用、汇兑和整手限制。</p></div>
 </section>
+<section id="list" aria-label="全部指数">
 <section class="distribution"><div class="dist-title"><h2>指数估值分布</h2><span id="total"></span></div>
 <div class="dist-chart"><div class="segments" id="segments"></div><div id="legend" class="legend"></div></div>
 <div class="reference"><span>沪深 300 · 估值分位</span><strong id="benchmark">—</strong></div></section>
-<div class="tools"><h2>指数清单</h2><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索指数、板块或基金代码" aria-label="搜索指数、板块或基金代码"></label>
+<div class="tools"><div class="view-switch" role="group" aria-label="指数表视图"><button type="button" id="valuation" aria-pressed="true">指数估值</button><button type="button" id="earnings" aria-pressed="false">盈利与压力</button></div>
+<select id="stress" aria-label="假设盈利下降" hidden><option value="10">盈利下降 10%</option><option value="20">盈利下降 20%</option><option value="30" selected>盈利下降 30%</option><option value="50">盈利下降 50%</option></select>
+<label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索指数、板块或基金代码" aria-label="搜索指数、板块或基金代码"></label>
 <select id="filter" aria-label="估值区间"><option value="">全部估值区间</option><option value="0">仅看低估</option><option value="1">合理偏低</option><option value="2">合理偏高</option><option value="3">高估</option><option value="4">暂无分位</option></select></div>
-<p id="match" class="count" aria-live="polite"></p><div id="tables"></div>
+<div class="results-head"><p id="match" class="count" aria-live="polite"></p><span id="example"></span></div><div id="tables"></div></section>
 <section id="macro" class="panel"><div class="heading"><h2>美债与黄金</h2><span>近十年历史位置</span></div><div class="scroll"><table class="macrotable"><thead><tr><th>品种</th><th>观察指标</th><th>最新值</th><th>历史分位</th><th>数据日期</th><th>来源</th></tr></thead><tbody id="macrobody"></tbody></table></div>
-<p class="footnote">美债分位越高，表示当期收益率相对历史越高。黄金采用美元月均价。两者单列，指数估值分布仅统计股票指数。</p></section>
+<p class="footnote">美债展示固定期限收益率。收益率上升时，已有固定利率债券的价格通常下跌，长期债一般更敏感。黄金为美元月均价。两者均不按股票估值分档。</p></section>
 <section id="notes" class="notes"><div><h2>四档估值区间</h2><div class="scale"><span>低估 <b>&lt;20%</b></span><span>合理偏低 <b>20–&lt;50%</b></span><span>合理偏高 <b>50–&lt;80%</b></span><span>高估 <b>≥80%</b></span></div></div>
 <div><h2>数据与口径</h2><p>指数按主指标分位从低到高排列。PE、PB 分位取自雪球基金，窗口为近十年，历史不足时采用已有样本。股息率仅列当前值。横线表示缺少可用数据。</p>
+<p>ROE 指净资产收益率。当前值优先取雪球基金，缺失时按 PB ÷ PE 估算。五年均值按上个完整月往前 60 个月的 PB ÷ PE 计算，每月取最后一个周频观察值。样本缺失、PE 非正或 ROE 保留两位小数后完全相同时不算均值。</p>
+<p>正常化 PE ≈ 当前 PB ÷ 五年平均 ROE（小数），假设盈利能力回到五年平均水平。五年未必覆盖完整周期，历史低分位也不保证回报。</p>
+<p>以同日指数点位除以 PE、PB，分别估算每份盈利、每份净资产。盈利增速按实际间隔折算年率。旧业绩估值用本次收盘点位除以往年的估算值。换股、权重、币种和算法变化都会影响可比性。表中压力 PE 假设价格不变。</p>
 <p>美债取美国财政部日度收益率，黄金取世界银行月均价。每行保留原始数据日期，历史分位仅用于比较。</p>
-<nav><a href="https://danjuanfunds.com/article/337.html">雪球基金 ↗</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates">美国财政部 ↗</a><a href="https://github.com/datasets/gold-prices">黄金数据 ↗</a></nav></div></section>
+<nav><a href="https://danjuanfunds.com/article/337.html">雪球基金 ↗</a><a href="https://www.gjdrb.com/tool/guzhi/">历史估值 ↗</a><a href="https://www.csindex.com.cn/">中证指数 ↗</a><a href="https://stock.qq.com/">腾讯行情 ↗</a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates">美国财政部 ↗</a><a href="https://github.com/datasets/gold-prices">黄金数据 ↗</a></nav></div></section>
+<dialog id="detail" aria-labelledby="detailTitle">
+<div class="dialog-top"><div><h2 id="detailTitle"></h2><div class="count" id="detailMeta"></div></div><form method="dialog"><button class="close" aria-label="关闭详情">×</button></form></div>
+<div id="detailBody"></div>
+<section id="historic" aria-label="用旧业绩重新估值"></section>
+<div class="scenario"><h3>假设价格和业绩一起变化</h3>
+<div class="sliders">
+<label for="price">价格变化 <output id="changeP" for="price"></output><input id="price" type="range" aria-label="价格变化" min="-70" max="50" step="1" value="0"></label>
+<label for="profit">每份盈利变化 <output id="changeE" for="profit"></output><input id="profit" type="range" aria-label="每份盈利变化" min="-100" max="50" step="1" value="-30"></label>
+<label for="book">每份净资产变化 <output id="changeB" for="book"></output><input id="book" type="range" aria-label="每份净资产变化" min="-70" max="50" step="1" value="0"></label>
+</div><div id="outcomes" aria-live="polite"></div>
+<p id="explain"></p></div>
+<div id="provenance"></div>
+</dialog>
 <footer><b>定投图鉴</b><span>指数估值观察表</span><a href="#top">返回顶部 ↑</a></footer>
 <noscript>请启用 JavaScript 查看估值表。</noscript></main></body></html>
